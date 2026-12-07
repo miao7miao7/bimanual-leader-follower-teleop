@@ -1,0 +1,114 @@
+{
+  "arm": "left",
+  "motor_ids": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "feedback_sign": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "feedback_offset_deg": [
+    -0.8748,
+    -0.4562,
+    -8.5553,
+    0.1535,
+    11.6023,
+    -3.5418,
+    -3.4613
+  ],
+  "torque_sign": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "validated": false,
+  "source": "formal URDF openarm_motor mapping",
+  "note": "当前 URDF 使用的零偏来自历史两姿态差值及既有偏置；历史记录标记为暂定，未经逐关节独立验证。自然下垂电机反馈不等于零偏。",
+  "natural_hang_deg": [
+    0.0252,
+    -0.0145,
+    97.9826,
+    -2.2883,
+    -98.3506,
+    3.3719,
+    3.4951
+  ],
+  "natural_hang_reference": "records/natural_hang_20261111_141601.json",
+  "comparison_reference": "records/rviz_straight_comparison_20261111_142608.json",
+  "offset_derivation_reference": "records/tentative_joint_zero_offsets.json",
+  "migrated_at": "2026-11-13",
+  "validation_status": "historical_mapping_migrated_not_independently_revalidated",
+  "joint_checks": {
+    "9": {
+      "pose": false,
+      "feedback_direction": false,
+      "torque_direction": false,
+      "evidence": "历史迁移记录，待按标准流程逐关节复核"
+    },
+    "10": {
+      "pose": false,
+      "feedback_direction": false,
+      "torque_direction": false,
+      "evidence": "历史迁移记录，待按标准流程逐关节复核"
+    },
+    "11": {
+      "pose": false,
+      "feedback_direction": false,
+      "torque_direction": false,
+      "evidence": "历史迁移记录，待按标准流程逐关节复核"
+    },
+    "12": {
+      "pose": false,
+      "feedback_direction": false,
+      "torque_direction": false,
+      "evidence": "历史迁移记录，待按标准流程逐关节复核"
+    },
+    "13": {
+      "pose": false,
+      "feedback_direction": false,
+      "torque_direction": false,
+      "evidence": "历史迁移记录，待按标准流程逐关节复核"
+    },
+    "14": {
+      "pose": false,
+      "feedback_direction": false,
+      "torque_direction": false,
+      "evidence": "历史迁移记录，待按标准流程逐关节复核"
+    },
+    "15": {
+      "pose": false,
+      "feedback_direction": false,
+      "torque_direction": false,
+      "evidence": "历史迁移记录，待按标准流程逐关节复核"
+    }
+  },
+  "urdf_sha256": "43342ca264bae4edbfd4f26f0e014e9ec80148032c29ff0a0b0db88da6a938ff",
+  "bound_urdf": "models/identified/left_identified.urdf",
+  "joint5_limit_model_rad": {
+    "center": -1.311545119703659,
+    "lower": -2.8823414464985557,
+    "upper": 0.2592512070912376,
+    "half_range": 1.5707963267948966
+  },
+  "limit_reference": "records/rviz_straight_comparison_20261111_142608.json: motor13 mapped model angle -1.31154512 rad; ±90 deg",
+  "joint3_limit_model_rad": {
+    "lower": -1.27,
+    "upper": 1.96,
+    "reference": "user-confirmed 2026-11-14"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "arm": "left",
+  "model_sha256": "3d37632f21bf1d9cfd275eecc4770d31200c8342d2b7707ea7780cef85d94a78",
+  "selected": 15,
+  "duration": 600.0,
+  "rows": {
+    "9": {
+      "kp": 65.0,
+      "kd": 5.0,
+      "torque_limit": 999.0,
+      "max_speed": 999.0,
+      "compensation": true
+    },
+    "10": {
+      "kp": 65.0,
+      "kd": 5.0,
+      "torque_limit": 999.0,
+      "max_speed": 999.0,
+      "compensation": true
+    },
+    "11": {
+      "kp": 40.0,
+      "kd": 4.5,
+      "torque_limit": 999.0,
+      "max_speed": 999.0,
+      "compensation": true
+    },
+    "12": {
+      "kp": 40.0,
+      "kd": 2.5,
+      "torque_limit": 999.0,
+      "max_speed": 999.0,
+      "compensation": true
+    },
+    "13": {
+      "kp": 15.0,
+      "kd": 0.5,
+      "torque_limit": 999.0,
+      "max_speed": 999.0,
+      "compensation": true
+    },
+    "14": {
+      "kp": 20.0,
+      "kd": 0.5,
+      "torque_limit": 999.0,
+      "max_speed": 999.0,
+      "compensation": true
+    },
+    "15": {
+      "kp": 20.0,
+      "kd": 0.5,
+      "torque_limit": 999.0,
+      "max_speed": 999.0,
+      "compensation": true
+    }
+  }
+}

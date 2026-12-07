@@ -1,0 +1,64 @@
+{
+  "note": "右臂自然下垂姿态已重新采样；确认该姿态对应 URDF 全零角，反馈方向全部为 +1。",
+  "validated": true,
+  "motors": [
+    {
+      "id": 1,
+      "sign": 1,
+      "offset_deg": 2.53691
+    },
+    {
+      "id": 2,
+      "sign": 1,
+      "offset_deg": -1.28902
+    },
+    {
+      "id": 3,
+      "sign": 1,
+      "offset_deg": 4.77432
+    },
+    {
+      "id": 4,
+      "sign": 1,
+      "offset_deg": 0.95595
+    },
+    {
+      "id": 5,
+      "sign": 1,
+      "offset_deg": 0.60094
+    },
+    {
+      "id": 6,
+      "sign": 1,
+      "offset_deg": -4.14178
+    },
+    {
+      "id": 7,
+      "sign": 1,
+      "offset_deg": 4.55039
+    }
+  ],
+  "natural_hang_reference": "models/right_natural_hang_20261116.json",
+  "validated_at": "2026-11-16",
+  "validation_reference": "右臂自然下垂稳定反馈；实物姿态对应 URDF 全零姿态；反馈方向已由用户确认全部为 +1",
+  "arm": "right",
+  "motor_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "natural_hang_deg": [
+    -2.53691,
+    1.28902,
+    -4.77432,
+    -0.95595,
+    -0.60094,
+    4.14178,
+    -4.55039
+  ],
+  "source": "can0 active feedback, 10 ms period, 4 s stable window"
+}

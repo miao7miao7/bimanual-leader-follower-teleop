@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="OpenArm1 YZ-HM left arm (openarm_bimanual)">
+  <compiler angle="radian" eulerseq="XYZ" />
+  <option timestep="0.004" integrator="implicitfast" />
+  <default>
+    <geom contype="0" conaffinity="0" />
+  </default>
+  <asset>
+    <texture name="floor" type="2d" builtin="checker" rgb1=".17 .20 .24" rgb2=".22 .25 .29" width="128" height="128" />
+    <material name="floor" texture="floor" texrepeat="4 4" />
+    <mesh name="mesh_openarm_body_link0" file="meshes/body_link0_symp.stl" scale="0.001 0.001 0.001" />
+    <mesh name="mesh_openarm_left_link0" file="meshes/link0_symp.stl" scale="0.001 -0.001 0.001" />
+    <mesh name="mesh_openarm_left_link1" file="meshes/link1_symp.stl" scale="0.001 -0.001 0.001" />
+    <mesh name="mesh_openarm_left_link2" file="meshes/link2_symp.stl" scale="0.001 -0.001 0.001" />
+    <mesh name="mesh_openarm_left_link3" file="meshes/link3_symp.stl" scale="0.001 -0.001 0.001" />
+    <mesh name="mesh_openarm_left_link4" file="meshes/link4_symp.stl" scale="0.001 0.001 0.001" />
+    <mesh name="mesh_openarm_left_link5" file="meshes/link5_symp.stl" scale="0.001 -0.001 0.001" />
+    <mesh name="mesh_openarm_left_link6" file="meshes/link6_symp.stl" scale="0.001 -0.001 0.001" />
+    <mesh name="mesh_openarm_left_link7" file="meshes/link7_symp.stl" scale="0.001 -0.001 0.001" />
+    <mesh name="mesh_openarm_left_hand" file="meshes/hand.stl" scale="0.001 0.001 0.001" />
+    <mesh name="mesh_openarm_left_left_finger" file="meshes/finger.stl" scale="0.001 0.001 0.001" />
+    <mesh name="mesh_openarm_left_right_finger" file="meshes/finger.stl" scale="0.001 -0.001 0.001" />
+  </asset>
+  <worldbody>
+    <light pos=".4 -1.4 2.2" directional="false" />
+    <light pos="-.8 .8 1.8" directional="false" />
+    <geom type="plane" size="2 2 .1" material="floor" />
+    <site name="target" type="sphere" size=".014" rgba="1 .45 .10 .90" />
+    <geom type="mesh" mesh="mesh_openarm_body_link0" pos="0 0 0" euler="0.0 0.0 0.0" rgba=".18 .21 .25 1" />
+    <body name="openarm_left_link0" pos="0.0 0.031 0.698" euler="-1.5708 0 0">
+      <inertial pos="-0.0009483362816297526 -0.0001580207020448382 0.03076860287587199" mass="1.1432284943239561" fullinertia="0.001128 0.000962 0.00147 -4e-06 -3.3e-05 -7e-06" />
+      <geom type="mesh" mesh="mesh_openarm_left_link0" pos="0 0 0" euler="0.0 0.0 0.0" rgba=".22 .25 .30 1" />
+      <body name="openarm_left_link1" pos="0.0 0.0 0.0625" euler="0 0 0">
+        <inertial pos="0.0011467657911800769 -3.319987657026362e-05 0.05395284380736254" mass="1.1416684646202298" fullinertia="0.001567 0.001273 0.001016 -1e-06 -2.9e-05 1e-06" />
+        <geom type="mesh" mesh="mesh_openarm_left_link1" pos="-0 0 -0.0625" euler="0.0 0.0 0.0" rgba=".78 .82 .87 1" />
+        <joint name="openarm_left_joint1" type="hinge" axis="0 0 1" range="-3.490659 1.3962629999999998" damping=".45" armature=".035" />
+        <body name="openarm_left_link2" pos="-0.0301 0.0 0.06" euler="-1.57079632679 0 0">
+          <inertial pos="0.00839629182351943 2.0145102027597523e-08 0.03256649300522363" mass="0.2775092746011571" fullinertia="0.000359 0.000376 0.000232 1e-06 -0.000109 1e-06" />
+          <geom type="mesh" mesh="mesh_openarm_left_link2" pos="0.0301 0 -0.1225" euler="0.0 0.0 0.0" rgba=".24 .28 .34 1" />
+          <joint name="openarm_left_joint2" type="hinge" axis="-1 0 0" range="-3.3161253267948965 0.17453267320510335" damping=".45" armature=".035" />
+          <body name="openarm_left_link3" pos="0.0301 0.0 0.06625" euler="0 0 0">
+            <inertial pos="-0.002104752099628911 -0.0005549085042607548 0.09047470545721961" mass="1.073863338202347" fullinertia="0.004372 0.004319 0.000661 1e-06 1.1e-05 -3.6e-05" />
+            <geom type="mesh" mesh="mesh_openarm_left_link3" pos="-0 -0 -0.18875" euler="0.0 0.0 0.0" rgba=".78 .82 .87 1" />
+            <joint name="openarm_left_joint3" type="hinge" axis="0 0 1" range="-1.570796 1.570796" damping=".45" armature=".035" />
+            <body name="openarm_left_link4" pos="-0.0 0.0315 0.15375" euler="0 0 0">
+              <inertial pos="-0.0029006831074562967 -0.03030575826634669 0.06339637422196209" mass="0.6348534566833373" fullinertia="0.000623 0.000511 0.000334 -1e-06 -1.9e-05 3.8e-05" />
+              <geom type="mesh" mesh="mesh_openarm_left_link4" pos="0 -0.0315 -0.3425" euler="0.0 0.0 0.0" rgba=".24 .28 .34 1" />
+              <joint name="openarm_left_joint4" type="hinge" axis="0 1 0" range="0.0 2.443461" damping=".45" armature=".035" />
+              <body name="openarm_left_link5" pos="0.0 -0.0315 0.0955" euler="0 0 0">
+                <inertial pos="-0.003049665024221911 -0.0008866902457326625 0.043079803024980934" mass="0.6156588026168502" fullinertia="0.000423 0.000445 0.000324 -8e-06 6e-06 -6e-06" />
+                <geom type="mesh" mesh="mesh_openarm_left_link5" pos="-0 -0 -0.438" euler="0.0 0.0 0.0" rgba=".78 .82 .87 1" />
+                <joint name="openarm_left_joint5" type="hinge" axis="0 0 1" range="-1.570796 1.570796" damping=".12" armature=".012" />
+                <body name="openarm_left_link6" pos="0.0375 0.0 0.1205" euler="0 0 0">
+                  <inertial pos="-0.037136587005447405 -0.00033230528343419053 -9.498374522309838e-05" mass="0.475202773187987" fullinertia="0.000143 0.000157 0.000159 1e-06 1e-06 1e-06" />
+                  <geom type="mesh" mesh="mesh_openarm_left_link6" pos="-0.0375 -0 -0.5585" euler="0.0 0.0 0.0" rgba=".24 .28 .34 1" />
+                  <joint name="openarm_left_joint6" type="hinge" axis="1 0 0" range="-0.785398 0.785398" damping=".12" armature=".012" />
+                  <body name="openarm_left_link7" pos="-0.0375 0.0 0.0" euler="0 0 0">
+                    <inertial pos="6.875510271106056e-05 -0.01266175250761268 0.06951945409987448" mass="0.4659771327380578" fullinertia="0.000639 0.000497 0.000342 1e-06 1e-06 8.9e-05" />
+                    <geom type="mesh" mesh="mesh_openarm_left_link7" pos="0 -0 -0.5585" euler="0.0 0.0 0.0" rgba=".78 .82 .87 1" />
+                    <joint name="openarm_left_joint7" type="hinge" axis="0 -1 0" range="-1.570796 1.570796" damping=".12" armature=".012" />
+                    <body name="openarm_left_hand" pos="0 0.0 0.1001" euler="0 0 0">
+                      <inertial pos="0.0 0.002 0.03" mass="0.35" fullinertia="0.0002473 1.763e-05 0.0002521 1e-06 1e-06 1e-06" />
+                      <geom type="mesh" mesh="mesh_openarm_left_hand" pos="0 0 -0.6585" euler="0.0 0.0 0.0" rgba=".22 .25 .30 1" />
+                      <geom type="mesh" mesh="mesh_openarm_left_left_finger" pos="0 -0.029 -0.658001" euler="0.0 0.0 0.0" rgba=".30 .34 .40 1" />
+                      <geom type="mesh" mesh="mesh_openarm_left_right_finger" pos="0 0.029 -0.658001" euler="0.0 0.0 0.0" rgba=".30 .34 .40 1" />
+                      <site name="tcp" pos="0 -0.0 0.08" size=".009" rgba=".18 .92 .62 1" />
+                      <body name="payload" pos="0 -0.0 0.08">
+                        <inertial pos="0 0 0" mass=".001" diaginertia="3.6e-7 3.6e-7 3.6e-7" />
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor name="motor_1" joint="openarm_left_joint1" ctrlrange="-40 40" />
+    <motor name="motor_2" joint="openarm_left_joint2" ctrlrange="-40 40" />
+    <motor name="motor_3" joint="openarm_left_joint3" ctrlrange="-27 27" />
+    <motor name="motor_4" joint="openarm_left_joint4" ctrlrange="-27 27" />
+    <motor name="motor_5" joint="openarm_left_joint5" ctrlrange="-7 7" />
+    <motor name="motor_6" joint="openarm_left_joint6" ctrlrange="-7 7" />
+    <motor name="motor_7" joint="openarm_left_joint7" ctrlrange="-7 7" />
+  </actuator>
+  <keyframe>
+    <key name="home" qpos="-0.10 -0.50 -0.05 0.90 0.0 0.04 0.0" />
+  </keyframe>
+</mujoco>

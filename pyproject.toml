@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bimanual_teleop"
+version = "0.1.0"
+description = "Leader-Follower teleoperation from MiniArm v11 (DrEmpower direct torque) to OpenArm1 YZ-HM V1.0 (MIT CAN)"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "scipy",
+    "mujoco",
+    "mink",
+    "pyarrow>=15.0",
+]
+
+[project.scripts]
+bimanual-teleop = "bimanual_teleop.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

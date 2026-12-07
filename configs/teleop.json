@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "robot_profile": "openarm_hm",
+  "mode": "joint",
+  "arms": "both",
+  "rate_hz": 100.0,
+  "feedback_timeout_s": 0.15,
+  "max_cycle_s": 0.15,
+  "max_joint_speed_rad_s": 1.0,
+  "max_tracking_error_rad": 0.6,
+  "max_ik_position_error_m": 0.025,
+  "max_ik_rotation_error_rad": 0.2,
+  "joint_limit_tolerance_rad": 0.09,
+  "kp_scale": 0.8,
+  "kd_scale": 1.0,
+  "slew_nm_s": 120.0,
+  "gripper_enabled": true,
+  "gripper_max_width_m": 0.088,
+  "gripper_speed_m_s": 0.3,
+  "leader_zero_offset_deg": {
+    "left": [0.0, 0.0, 89.4273, 0.0, -86.7483, 0.0, 0.0],
+    "right": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  },
+  "alignment": {
+    "safe_start_check": true,
+    "safe_start_tolerance_deg": [45.0, 45.0, 50.0, 50.0, 60.0, 45.0, 60.0],
+    "align_tolerance_deg": 5.0,
+    "home_skip_threshold_deg": 10.0,
+    "align_duration_s": 2.0
+  },
+  "leader_grippers": {
+    "right": {
+      "id": 8,
+      "sign": 1,
+      "open_deg": 76.06,
+      "close_deg": -1.02
+    },
+    "left": {
+      "id": 16,
+      "sign": 1,
+      "open_deg": 77.44,
+      "close_deg": -1.69
+    }
+  },
+  "follower_grippers": {
+    "right": {
+      "id": 8,
+      "full_open_deg": 60.0,
+      "kp": 4.0,
+      "kd": 0.2,
+      "feedforward_nm": 0.0
+    },
+    "left": {
+      "id": 16,
+      "full_open_deg": 60.0,
+      "kp": 4.0,
+      "kd": 0.2,
+      "feedforward_nm": 0.0
+    }
+  },
+  "ee_ik": {
+    "fixed_anchor": true,
+    "position_scale": 1.15,
+    "posture_cost": 0.45,
+    "posture_gain": 0.30,
+    "leader_to_follower_rot": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "workspace_bounds": {
+      "left": {
+        "box_min": [0.05, 0.02, 0.08],
+        "box_max": [0.65, 0.65, 0.85],
+        "shoulder_pos": [0.0, 0.031, 0.698],
+        "r_min": 0.18,
+        "r_max": 0.62
+      },
+      "right": {
+        "box_min": [0.05, -0.65, 0.08],
+        "box_max": [0.65, -0.02, 0.85],
+        "shoulder_pos": [0.0, -0.031, 0.698],
+        "r_min": 0.18,
+        "r_max": 0.62
+      }
+    },
+    "one_euro_min_cutoff_pos": 3.5,
+    "one_euro_beta_pos": 15.0,
+    "one_euro_min_cutoff_rot": 3.5,
+    "one_euro_beta_rot": 15.0
+  },
+  "joint": {
+    "left": {
+      "signs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "offset_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "right": {
+      "signs": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "offset_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "align_duration_s": 2.0,
+    "limit_margin_rad": 0.03
+  },
+  "residual_rl": {
+    "enabled": false,
+    "scale": 0.0,
+    "left_policy": "assets/follower/policies/hm_left_randomized_42/policy_numpy.npz",
+    "right_policy": "assets/follower/policies/hm_randomized_42/policy_numpy.npz"
+  },
+  "collision": {
+    "capsule_radius_m": 0.028,
+    "clearance_m": 0.005
+  },
+  "recording": {
+    "record_csv": true,
+    "record_bag": false,
+    "task": "bimanual_teleop"
+  }
+}

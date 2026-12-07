@@ -1,0 +1,61 @@
+{
+  "_note": "AgileX Nero 7 (松灵 7-DoF) 即插即用机型配置模板。接入真实硬件前请根据实机 URDF、电机零位与工作空间标定修正以下数值，并在 follower/base.py 中完成 AgilexNero7Backend。",
+  "name": "agilex_nero7",
+  "display_name": "AgileX Nero 7 (松灵 7-DoF 模板)",
+  "dof": 7,
+  "backend": "agilex_nero7",
+  "_comfort_q_note": "7-DoF 遥操起始舒适姿态 (rad)，需远离奇异位形与机械限位；左/右臂镜像对称。",
+  "comfort_q": {
+    "left": [0.0, -0.45, 0.0, 1.15, 0.0, 0.25, 0.0],
+    "right": [0.0, 0.45, 0.0, 1.15, 0.0, 0.25, 0.0]
+  },
+  "_rest_q_note": "7-DoF 安全停靠/归零姿态 (rad)。",
+  "rest_q": {
+    "left": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    "right": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  },
+  "_workspace_bounds_note": "世界坐标系下的笛卡尔安全包络：box_min/box_max 为 AABB 包围盒 (m)，shoulder_pos 为肩关节中心 (m)，r_min/r_max 为球壳可达半径 (m)。",
+  "workspace_bounds": {
+    "left": {
+      "box_min": [0.08, 0.02, 0.05],
+      "box_max": [0.68, 0.68, 0.85],
+      "shoulder_pos": [0.0, 0.15, 0.60],
+      "r_min": 0.18,
+      "r_max": 0.65
+    },
+    "right": {
+      "box_min": [0.08, -0.68, 0.05],
+      "box_max": [0.68, -0.02, 0.85],
+      "shoulder_pos": [0.0, -0.15, 0.60],
+      "r_min": 0.18,
+      "r_max": 0.65
+    }
+  },
+  "_ee_ik_note": "末端 IK 映射与 Mink 阻尼参数；若主从坐标系朝向不同，请修改 leader_to_follower_rot (3x3 正交矩阵)。",
+  "ee_ik": {
+    "position_scale": 1.10,
+    "leader_to_follower_rot": [
+      [1.0, 0.0, 0.0],
+      [0.0, 1.0, 0.0],
+      [0.0, 0.0, 1.0]
+    ],
+    "posture_cost": 0.45,
+    "posture_gain": 0.30,
+    "damping_cost": 1.0,
+    "lm_damping": 0.08,
+    "solver_damping": 0.02,
+    "ee_gain": 0.5
+  },
+  "_gripper_note": "松灵夹爪行程与速度限制。",
+  "gripper": {
+    "max_width_m": 0.080,
+    "speed_m_s": 0.25
+  },
+  "_transport_note": "可选扩展字段：供 AgilexNero7Backend 读取 CAN 口、SDK 通道或 ROS 2 命名空间。",
+  "transport": {
+    "can_left": "can_nero_l",
+    "can_right": "can_nero_r",
+    "bitrate": 1000000,
+    "ros2_namespace": "/nero7"
+  }
+}

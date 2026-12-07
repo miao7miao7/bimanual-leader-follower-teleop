@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "leader": "can0",
+  "follower_left": "can2",
+  "follower_right": "can3",
+  "bitrate": 1000000
+}

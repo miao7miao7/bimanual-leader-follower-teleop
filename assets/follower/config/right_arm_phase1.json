@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "arm": "right",
+  "dof": 7,
+  "model_name": "OpenArm1 YZ-HM 右臂（openarm_hm 修订模型）",
+  "source_urdf": "natural_motion/assets/hm_live_tuned_right.urdf",
+  "model_path": "natural_motion/assets/openarm_hm_right.xml",
+  "left_model_path": "natural_motion/assets/openarm_hm_left.xml",
+  "control_rate_hz": 250.0,
+  "dt": 0.004,
+  "comfort_q": [0.10, 0.50, 0.05, 0.90, 0.0, 0.04, 0.0],
+  "left_comfort_q": [-0.10, -0.50, -0.05, 0.90, 0.0, 0.04, 0.0],
+  "dynamics_ff": {
+    "gravity_scale": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+    "torque_bias": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    "friction_fc": [0.65, 0.65, 0.45, 0.45, 0.18, 0.15, 0.15],
+    "friction_fv": [0.25, 0.25, 0.20, 0.20, 0.06, 0.05, 0.05],
+    "v_eps_rad_s": 0.05,
+    "friction_scale": 1.0
+  },
+  "jerk_limiter": {
+    "max_velocity": [4.4, 4.4, 4.8, 4.8, 6.4, 6.4, 6.4],
+    "max_acceleration": [20.0, 20.0, 22.0, 22.0, 30.0, 30.0, 30.0],
+    "max_jerk": [100.0, 100.0, 110.0, 110.0, 150.0, 150.0, 150.0]
+  },
+  "qp_ik": {
+    "w_pos": 25.0,
+    "w_ori": 3.0,
+    "w_posture": 0.35,
+    "w_limit_barrier": 0.25,
+    "w_damping": 0.15,
+    "limit_margin_rad": 0.15,
+    "damping": 0.001,
+    "max_iter": 25,
+    "tol": 1e-06,
+    "max_null_speed_rad_s": 1.5,
+    "singularity_sv_thresh": 0.075,
+    "singularity_damping": 0.03,
+    "null_sv_low": 0.045,
+    "null_sv_high": 0.085
+  },
+  "impedance_pd": {
+    "kp": [59.0, 60.0, 40.0, 40.0, 15.0, 20.0, 20.0],
+    "kd": [5.0, 5.0, 4.5, 2.5, 0.5, 0.5, 0.6]
+  },
+  "safety": {
+    "torque_limits_nm": [40.0, 40.0, 27.0, 27.0, 7.0, 7.0, 7.0],
+    "slew_nm_s": 200.0
+  }
+}

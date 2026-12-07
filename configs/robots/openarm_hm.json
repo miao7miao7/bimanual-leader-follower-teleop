@@ -1,0 +1,48 @@
+{
+  "name": "openarm_hm",
+  "display_name": "OpenArm1 YZ-HM (7-DoF + 夹爪)",
+  "dof": 7,
+  "backend": "openarm_hm_can",
+  "comfort_q": {
+    "left": [-0.10, -0.50, -0.05, 0.90, 0.0, 0.04, 0.0],
+    "right": [0.10, 0.50, 0.05, 0.90, 0.0, 0.04, 0.0]
+  },
+  "rest_q": {
+    "left": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+    "right": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  },
+  "workspace_bounds": {
+    "left": {
+      "box_min": [0.05, 0.02, 0.08],
+      "box_max": [0.65, 0.65, 0.85],
+      "shoulder_pos": [0.0, 0.031, 0.698],
+      "r_min": 0.18,
+      "r_max": 0.62
+    },
+    "right": {
+      "box_min": [0.05, -0.65, 0.08],
+      "box_max": [0.65, -0.02, 0.85],
+      "shoulder_pos": [0.0, -0.031, 0.698],
+      "r_min": 0.18,
+      "r_max": 0.62
+    }
+  },
+  "ee_ik": {
+    "position_scale": 1.15,
+    "leader_to_follower_rot": [
+      [1.0, 0.0, 0.0],
+      [0.0, 1.0, 0.0],
+      [0.0, 0.0, 1.0]
+    ],
+    "posture_cost": 0.45,
+    "posture_gain": 0.30,
+    "damping_cost": 1.0,
+    "lm_damping": 0.08,
+    "solver_damping": 0.02,
+    "ee_gain": 0.5
+  },
+  "gripper": {
+    "max_width_m": 0.088,
+    "speed_m_s": 0.3
+  }
+}

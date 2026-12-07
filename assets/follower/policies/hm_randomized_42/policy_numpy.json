@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "format": "openarm_hm_numpy_residual_v1",
+  "obs_dim": 42,
+  "act_dim": 7,
+  "obs_clip": 10.0,
+  "control_dt": 0.01,
+  "residual_limit": [
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08,
+    0.08
+  ],
+  "comfort_q": [
+    0.1,
+    0.5,
+    0.05,
+    0.9,
+    0.0,
+    0.04,
+    0.0
+  ],
+  "layers": [
+    {
+      "activation": "tanh"
+    },
+    {
+      "activation": "tanh"
+    },
+    {
+      "activation": "identity"
+    }
+  ],
+  "npz_file": "policy_numpy.npz",
+  "npz_sha256": "81dcf743f0329151a494705f917dc9b916ae2e0f8b43e0838db2c1bba6bf0874",
+  "metadata": {
+    "mode": "randomized",
+    "side": "right",
+    "seed": 42,
+    "steps": 328704
+  }
+}

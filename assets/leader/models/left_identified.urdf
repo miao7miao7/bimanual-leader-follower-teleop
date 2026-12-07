@@ -1,0 +1,643 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="openarm">
+  
+  
+  <link name="world" />
+  <joint name="openarm_body_world_joint" type="fixed">
+    <parent link="world" />
+    <child link="openarm_body_link0" />
+    <origin rpy="0 0 0" xyz="0 0 0" />
+  </joint>
+  <link name="openarm_body_link0">
+    <visual name="openarm_body_link0_visual">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/body/v11/visual/body_link0.dae" scale="1.0 1.0 1.0" />
+      </geometry>
+    </visual>
+    <collision name="openarm_body_link0_collision">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/body/v11/collision/body_link0_symp.stl" scale="1.0 1.0 1.0" />
+        
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="0.0000004 0 0.1742378" />
+      <mass value="1.6005" />
+      <inertia ixx="0.0164457" ixy="0" ixz="0" iyy="0.0166649" iyz="0" izz="0.0018314" />
+    </inertial>
+  </link>
+  <joint name="openarm_left_openarm_body_link0_joint" type="fixed">
+    <parent link="openarm_body_link0" />
+    <child link="openarm_left_link0" />
+    <origin rpy="-1.5708 0 0" xyz="0 0.02 0.464" />
+  </joint>
+  <link name="openarm_left_link0">
+    <visual name="openarm_left_link0_visual">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/visual/link0.dae" scale="1.0 -1.0 1.0" />
+      </geometry>
+    </visual>
+    <collision name="openarm_left_link0_collision">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/collision/link0_symp.stl" scale="1.0 -1.0 1.0" />
+        
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="-0.0005001 0.0038611 0.019237" />
+      <mass value="0.2995" />
+      <inertia ixx="3.56e-05" ixy="8e-07" ixz="-1e-07" iyy="2.06e-05" iyz="0" izz="4.42e-05" />
+    </inertial>
+  </link>
+  <link name="openarm_left_link1">
+    <visual name="openarm_left_link1_visual">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/visual/link1.dae" scale="1.0 -1.0 1.0" />
+      </geometry>
+    </visual>
+    <collision name="openarm_left_link1_collision">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/collision/link1_symp.stl" scale="1.0 -1.0 1.0" />
+        
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="-0.0005906 1.63e-05 0.040122" />
+      <mass value="0.2405" />
+      <inertia ixx="2.39e-05" ixy="0" ixz="-1.8e-06" iyy="2.11e-05" iyz="0" izz="1.82e-05" />
+    </inertial>
+  </link>
+  <joint name="openarm_left_joint1" type="revolute">
+    <openarm_motor id="9" feedback_sign="1" feedback_offset_deg="-0.8748" direction_source="validated_2026-11-11" />
+    <origin rpy="0 0 0" xyz="0.0 0.0 0.0459" />
+    <parent link="openarm_left_link0" />
+    <child link="openarm_left_link1" />
+    <axis xyz="0 0 1" />
+    <limit effort="40" lower="-3.490659" upper="1.3962629999999998" velocity="16.754666" />
+  </joint>
+  <link name="openarm_left_link2">
+    <visual name="openarm_left_link2_visual">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/visual/link2.dae" scale="1.0 -1.0 1.0" />
+      </geometry>
+    </visual>
+    <collision name="openarm_left_link2_collision">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/collision/link2_symp.stl" scale="1.0 -1.0 1.0" />
+        
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="0.0031836 0 0.022025" />
+      <mass value="0.0275" />
+      <inertia ixx="3.9e-06" ixy="0" ixz="-1.5e-06" iyy="5.1e-06" iyz="0" izz="3.1e-06" />
+    </inertial>
+  </link>
+  <joint name="openarm_left_joint2" type="revolute">
+    <openarm_motor id="10" feedback_sign="1" feedback_offset_deg="-0.4562" direction_source="validated_2026-11-11" />
+    <origin rpy="-1.5707963 0 0" xyz="-0.0209 0.0 0.04302" />
+    <parent link="openarm_left_link1" />
+    <child link="openarm_left_link2" />
+    <axis xyz="-1 0 0" />
+    <limit effort="40" lower="-3.3161253267948965" upper="0.17453267320510335" velocity="16.754666" />
+  </joint>
+  <link name="openarm_left_link3">
+    <visual name="openarm_left_link3_visual">
+      <origin rpy="0 0 1.57079632679" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/visual/link3.dae" scale="1.0 -1.0 1.0" />
+      </geometry>
+    </visual>
+    <collision name="openarm_left_link3_collision">
+      <origin rpy="0 0 1.57079632679" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/collision/link3_symp.stl" scale="1.0 -1.0 1.0" />
+        
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0 0 1.57079632679" xyz="0.0017314 0.0003017 0.051678" />
+      <mass value="0.46" />
+      <inertia ixx="3.973847803e-05" ixy="0" ixz="7.888531618e-07" iyy="4.318971061e-05" iyz="-1.281886388e-06" izz="4.526045016e-05" />
+    </inertial>
+  </link>
+  <joint name="openarm_left_joint3" type="revolute">
+    <openarm_motor id="11" feedback_sign="1" feedback_offset_deg="-8.5553" direction_source="validated_2026-11-11" />
+    <origin rpy="0 0 0" xyz="0.0209 0.0 0.0427" />
+    <parent link="openarm_left_link2" />
+    <child link="openarm_left_link3" />
+    <axis xyz="0 0 1" />
+    <limit effort="27" lower="-1.5" upper="2.5" velocity="5.445426" />
+  </joint>
+  <link name="openarm_left_link4">
+    <visual name="openarm_left_link4_visual">
+      <origin rpy="0 0 -1.57079632679" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/visual/link4.dae" scale="1.0 1.0 1.0" />
+      </geometry>
+    </visual>
+    <collision name="openarm_left_link4_collision">
+      <origin rpy="0 0 -1.57079632679" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/collision/link4_symp.stl" scale="1.0 1.0 1.0" />
+        
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0 0 -1.57079632679" xyz="-0.0217064 -0.0000071 0.0550279" />
+      <mass value="0.179755" />
+      <inertia ixx="3.527071324e-06" ixy="0" ixz="0" iyy="3.388754801e-06" iyz="4.149495675e-07" izz="4.287812197e-06" />
+    </inertial>
+  </link>
+  <joint name="openarm_left_joint4" type="revolute">
+    <openarm_motor id="12" feedback_sign="1" feedback_offset_deg="0.1535" direction_source="validated_2026-11-11" />
+    <origin rpy="0 0 0" xyz="0.027 0.0 0.0809" />
+    <parent link="openarm_left_link3" />
+    <child link="openarm_left_link4" />
+    <axis xyz="1 0 0" />
+    
+    <limit effort="27" lower="-1.0" upper="3.44" velocity="5.445426" />
+  </joint>
+  <link name="openarm_left_link5">
+    <visual name="openarm_left_link5_visual">
+      <origin rpy="0 0 0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/visual/link5.dae" scale="1.0 -1.0 1.0" />
+      </geometry>
+    </visual>
+    <collision name="openarm_left_link5_collision">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/collision/link5_symp.stl" scale="1.0 -1.0 1.0" />
+        
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="8.53e-05 -1.46e-05 0.0340925" />
+      <mass value="0.1835" />
+      <inertia ixx="1.88e-05" ixy="0" ixz="-2e-07" iyy="2.18e-05" iyz="0" izz="1.49e-05" />
+    </inertial>
+  </link>
+  <joint name="openarm_left_joint5" type="revolute">
+    <openarm_motor id="13" feedback_sign="1" feedback_offset_deg="11.6023" direction_source="validated_2026-11-11" />
+    <origin rpy="0 0 0" xyz="-0.027 0.0 0.07597" />
+    <parent link="openarm_left_link4" />
+    <child link="openarm_left_link5" />
+    <axis xyz="0 0 1" />
+    <limit effort="7" lower="-3.5" upper="1.5" velocity="20.943946" />
+  </joint>
+  <link name="openarm_left_link6">
+    <visual name="openarm_left_link6_visual">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/visual/link6.dae" scale="1.0 -1.0 1.0" />
+      </geometry>
+    </visual>
+    <collision name="openarm_left_link6_collision">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/collision/link6_symp.stl" scale="1.0 -1.0 1.0" />
+        
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="-0.0349954 -0.0039327 1.53e-05" />
+      <mass value="0.161" />
+      <inertia ixx="8.6e-06" ixy="1e-07" ixz="0" iyy="1.41e-05" iyz="0" izz="1.08e-05" />
+    </inertial>
+  </link>
+  <joint name="openarm_left_joint6" type="revolute">
+    <openarm_motor id="14" feedback_sign="1" feedback_offset_deg="-3.5418" direction_source="validated_2026-11-11" />
+    <origin rpy="0 0 0" xyz="0.0352 0.0 0.08607" />
+    <parent link="openarm_left_link5" />
+    <child link="openarm_left_link6" />
+    <axis xyz="1 0 0" />
+    <limit effort="7" lower="-1.0" upper="1.0" velocity="20.943946" />
+  </joint>
+  <link name="openarm_left_link7">
+    <visual name="openarm_left_link7_visual">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/visual/link7.dae" scale="1.0 -1.0 1.0" />
+      </geometry>
+    </visual>
+    <collision name="openarm_left_link7_collision">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/collision/link7_symp.stl" scale="1.0 -1.0 1.0" />
+        
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="1.28e-05 0.0149717 0.0466357" />
+      <mass value="0.169" />
+      <inertia ixx="1.27e-05" ixy="0" ixz="0" iyy="1.18e-05" iyz="1.4e-06" izz="1.44e-05" />
+    </inertial>
+  </link>
+  <joint name="openarm_left_joint7" type="revolute">
+    <openarm_motor id="15" feedback_sign="1" feedback_offset_deg="-3.4613" direction_source="validated_2026-11-11" />
+    
+    <origin rpy="0 0 0" xyz="-0.0352 -0.0202 0.0" />
+    <parent link="openarm_left_link6" />
+    <child link="openarm_left_link7" />
+    <axis xyz="0 -1 0" />
+    <limit effort="7" lower="-1.9" upper="1.9" velocity="20.943946" />
+  </joint>
+  
+  <joint name="openarm_right_openarm_body_link0_joint" type="fixed">
+    <parent link="openarm_body_link0" />
+    <child link="openarm_right_link0" />
+    <origin rpy="1.5708 0 0" xyz="0 -0.02 0.464" />
+  </joint>
+  <link name="openarm_right_link0">
+    <visual name="openarm_right_link0_visual">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/visual/link0.dae" scale="1.0 1.0 1.0" />
+      </geometry>
+    </visual>
+    <collision name="openarm_right_link0_collision">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/collision/link0_symp.stl" scale="1.0 1.0 1.0" />
+        
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="-0.0005001 -0.0038611 0.019237" />
+      <mass value="0.2995" />
+      <inertia ixx="3.56e-05" ixy="8e-07" ixz="-1e-07" iyy="2.06e-05" iyz="0" izz="4.42e-05" />
+    </inertial>
+  </link>
+  <link name="openarm_right_link1">
+    <visual name="openarm_right_link1_visual">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/visual/link1.dae" scale="1.0 1.0 1.0" />
+      </geometry>
+    </visual>
+    <collision name="openarm_right_link1_collision">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/collision/link1_symp.stl" scale="1.0 1.0 1.0" />
+        
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="-0.0005906 -1.63e-05 0.040122" />
+      <mass value="0.2405" />
+      <inertia ixx="2.39e-05" ixy="0" ixz="-1.8e-06" iyy="2.11e-05" iyz="0" izz="1.82e-05" />
+    </inertial>
+  </link>
+  <joint name="openarm_right_joint1" type="revolute">
+    <origin rpy="0 0 0" xyz="0.0 0.0 0.0459" />
+    <parent link="openarm_right_link0" />
+    <child link="openarm_right_link1" />
+    <axis xyz="0 0 1" />
+    <limit effort="40" lower="-1.396263" upper="3.490659" velocity="16.754666" />
+  </joint>
+  <link name="openarm_right_link2">
+    <visual name="openarm_right_link2_visual">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/visual/link2.dae" scale="1.0 1.0 1.0" />
+      </geometry>
+    </visual>
+    <collision name="openarm_right_link2_collision">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/collision/link2_symp.stl" scale="1.0 1.0 1.0" />
+        
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="0.0031836 0 0.022025" />
+      <mass value="0.0275" />
+      <inertia ixx="3.9e-06" ixy="0" ixz="-1.5e-06" iyy="5.1e-06" iyz="0" izz="3.1e-06" />
+    </inertial>
+  </link>
+  <joint name="openarm_right_joint2" type="revolute">
+    <origin rpy="1.5707963 0 0" xyz="-0.0209 0.0 0.04302" />
+    <parent link="openarm_right_link1" />
+    <child link="openarm_right_link2" />
+    <axis xyz="-1 0 0" />
+    <limit effort="40" lower="-0.17453267320510335" upper="3.3161253267948965" velocity="16.754666" />
+  </joint>
+  <link name="openarm_right_link3">
+    <visual name="openarm_right_link3_visual">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/visual/link3.dae" scale="1.0 1.0 1.0" />
+      </geometry>
+    </visual>
+    <collision name="openarm_right_link3_collision">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/collision/link3_symp.stl" scale="1.0 1.0 1.0" />
+        
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="0.0003017 0.0017314 0.051678" />
+      <mass value="0.46" />
+      <inertia ixx="3.973847803e-05" ixy="0" ixz="7.888531618e-07" iyy="4.318971061e-05" iyz="-1.281886388e-06" izz="4.526045016e-05" />
+    </inertial>
+  </link>
+  <joint name="openarm_right_joint3" type="revolute">
+    <origin rpy="0 0 0" xyz="0.0209 0.0 0.0427" />
+    <parent link="openarm_right_link2" />
+    <child link="openarm_right_link3" />
+    <axis xyz="0 0 1" />
+    <limit effort="27" lower="-1.5" upper="2.5" velocity="5.445426" />
+  </joint>
+  <link name="openarm_right_link4">
+    <visual name="openarm_right_link4_visual">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/visual/link4.dae" scale="1.0 1.0 1.0" />
+      </geometry>
+    </visual>
+    <collision name="openarm_right_link4_collision">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/collision/link4_symp.stl" scale="1.0 1.0 1.0" />
+        
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="7.1e-06 -0.0217064 0.0550279" />
+      <mass value="0.179755" />
+      <inertia ixx="3.527071324e-06" ixy="0" ixz="0" iyy="3.388754801e-06" iyz="4.149495675e-07" izz="4.287812197e-06" />
+    </inertial>
+  </link>
+  <joint name="openarm_right_joint4" type="revolute">
+    <origin rpy="0 0 0" xyz="0.0 0.027 0.0809" />
+    <parent link="openarm_right_link3" />
+    <child link="openarm_right_link4" />
+    <axis xyz="0 1 0" />
+    <limit effort="27" lower="-1.0" upper="3.44" velocity="5.445426" />
+  </joint>
+  <link name="openarm_right_link5">
+    <visual name="openarm_right_link5_visual">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/visual/link5.dae" scale="1.0 1.0 1.0" />
+      </geometry>
+    </visual>
+    <collision name="openarm_right_link5_collision">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/collision/link5_symp.stl" scale="1.0 1.0 1.0" />
+        
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="8.53e-05 1.46e-05 0.0340925" />
+      <mass value="0.1835" />
+      <inertia ixx="1.88e-05" ixy="0" ixz="-2e-07" iyy="2.18e-05" iyz="0" izz="1.49e-05" />
+    </inertial>
+  </link>
+  <joint name="openarm_right_joint5" type="revolute">
+    <origin rpy="0 0 0" xyz="0.0 -0.027 0.07597" />
+    <parent link="openarm_right_link4" />
+    <child link="openarm_right_link5" />
+    <axis xyz="0 0 1" />
+    <limit effort="7" lower="-3.5" upper="1.5" velocity="20.943946" />
+  </joint>
+  <link name="openarm_right_link6">
+    <visual name="openarm_right_link6_visual">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/visual/link6.dae" scale="1.0 1.0 1.0" />
+      </geometry>
+    </visual>
+    <collision name="openarm_right_link6_collision">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/collision/link6_symp.stl" scale="1.0 1.0 1.0" />
+        
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="-0.0349954 0.0039327 1.53e-05" />
+      <mass value="0.161" />
+      <inertia ixx="8.6e-06" ixy="1e-07" ixz="0" iyy="1.41e-05" iyz="0" izz="1.08e-05" />
+    </inertial>
+  </link>
+  <joint name="openarm_right_joint6" type="revolute">
+    <origin rpy="0 0 0" xyz="0.0352 0.0 0.08607" />
+    <parent link="openarm_right_link5" />
+    <child link="openarm_right_link6" />
+    <axis xyz="1 0 0" />
+    <limit effort="7" lower="-1.0" upper="1.0" velocity="20.943946" />
+  </joint>
+  <link name="openarm_right_link7">
+    <visual name="openarm_right_link7_visual">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/visual/link7.dae" scale="1.0 1.0 1.0" />
+      </geometry>
+    </visual>
+    <collision name="openarm_right_link7_collision">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/arm/v11/collision/link7_symp.stl" scale="1.0 1.0 1.0" />
+        
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="1.28e-05 -0.0149717 0.0466357" />
+      <mass value="0.169" />
+      <inertia ixx="1.27e-05" ixy="0" ixz="0" iyy="1.18e-05" iyz="1.4e-06" izz="1.44e-05" />
+    </inertial>
+  </link>
+  <joint name="openarm_right_joint7" type="revolute">
+    
+    <origin rpy="0 0 0" xyz="-0.0352 0.0202 0.0" />
+    <parent link="openarm_right_link6" />
+    <child link="openarm_right_link7" />
+    <axis xyz="0 1 0" />
+    <limit effort="7" lower="-1.9" upper="1.9" velocity="20.943946" />
+  </joint>
+  
+  <link name="openarm_left_hand">
+    <visual name="openarm_left_hand_visual">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/ee/miniopenarm_hand/visual/hand.dae" scale="1.0 1.0 1.0" />
+      </geometry>
+    </visual>
+    <collision name="openarm_left_hand_collision">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/ee/miniopenarm_hand/collision/hand.stl" scale="1.0 1.0 1.0" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="-0.0415698 -1e-07 -0.017649" />
+      <mass value="0.1755" />
+      <inertia ixx="0.0001249" ixy="0" ixz="-7.49e-05" iyy="0.0002646" iyz="0" izz="0.000306" />
+    </inertial>
+  </link>
+  
+  
+  <joint name="left_openarm_hand_joint" type="fixed">
+    <parent link="openarm_left_link7" />
+    <child link="openarm_left_hand" />
+    <origin rpy="0 0 0" xyz="0 0.0202000018043009 0.0732100018042611" />
+  </joint>
+  
+  <link name="openarm_left_hand_tcp" />
+  <joint name="openarm_left_hand_tcp_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 0.0 0.08" />
+    <parent link="openarm_left_hand" />
+    <child link="openarm_left_hand_tcp" />
+  </joint>
+  <link name="openarm_left_left_finger">
+    <visual name="openarm_left_left_finger_visual">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/ee/miniopenarm_hand/visual/finger.dae" scale="1.0 1.0 1.0" />
+      </geometry>
+    </visual>
+    <collision name="openarm_left_left_finger_collision">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/ee/miniopenarm_hand/collision/finger.stl" scale="1.0 1.0 1.0" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="-0.0215728 -0.0103379 0.0029665" />
+      <mass value="0.052" />
+      <inertia ixx="1.44e-05" ixy="-2.1e-06" ixz="-1.17e-05" iyy="3.67e-05" iyz="-2.8e-06" izz="2.76e-05" />
+    </inertial>
+  </link>
+  <link name="openarm_left_right_finger">
+    <visual name="openarm_left_right_finger_visual">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/ee/miniopenarm_hand/visual/finger.dae" scale="1.0 -1.0 1.0" />
+      </geometry>
+    </visual>
+    <collision name="openarm_left_right_finger_collision">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/ee/miniopenarm_hand/collision/finger.stl" scale="1.0 -1.0 1.0" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="-0.0180823 0.0104466 0.002858" />
+      <mass value="0.054" />
+      <inertia ixx="1.45e-05" ixy="1.8e-06" ixz="-1.11e-05" iyy="4.25e-05" iyz="2.8e-06" izz="3.34e-05" />
+    </inertial>
+  </link>
+  <joint name="openarm_left_finger_joint1" type="prismatic">
+    <parent link="openarm_left_hand" />
+    <child link="openarm_left_right_finger" />
+    <origin rpy="0 0 0" xyz="0 -0.006 0.015" />
+    <axis xyz="0 -1 0" />
+    <limit effort="333" lower="0.0" upper="0.044" velocity="10.0" />
+  </joint>
+  <joint name="openarm_left_finger_joint2" type="prismatic">
+    <parent link="openarm_left_hand" />
+    <child link="openarm_left_left_finger" />
+    <origin rpy="0 0 0" xyz="0 0.006 0.015" />
+    <axis xyz="0 1 0" />
+    <limit effort="333" lower="0.0" upper="0.044" velocity="10.0" />
+    <mimic joint="openarm_left_finger_joint1" />
+  </joint>
+  <link name="openarm_right_hand">
+    <visual name="openarm_right_hand_visual">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/ee/miniopenarm_hand/visual/hand.dae" scale="1.0 1.0 1.0" />
+      </geometry>
+    </visual>
+    <collision name="openarm_right_hand_collision">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/ee/miniopenarm_hand/collision/hand.stl" scale="1.0 1.0 1.0" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="-0.0415698 -1e-07 -0.017649" />
+      <mass value="0.1755" />
+      <inertia ixx="0.0001249" ixy="0" ixz="-7.49e-05" iyy="0.0002646" iyz="0" izz="0.000306" />
+    </inertial>
+  </link>
+  
+  
+  <joint name="right_openarm_hand_joint" type="fixed">
+    <parent link="openarm_right_link7" />
+    <child link="openarm_right_hand" />
+    <origin rpy="0 0 0" xyz="0 -0.0202000018043009 0.0732100018042611" />
+  </joint>
+  
+  <link name="openarm_right_hand_tcp" />
+  <joint name="openarm_right_hand_tcp_joint" type="fixed">
+    <origin rpy="0 0 0" xyz="0 -0.0 0.08" />
+    <parent link="openarm_right_hand" />
+    <child link="openarm_right_hand_tcp" />
+  </joint>
+  <link name="openarm_right_left_finger">
+    <visual name="openarm_right_left_finger_visual">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/ee/miniopenarm_hand/visual/finger.dae" scale="1.0 1.0 1.0" />
+      </geometry>
+    </visual>
+    <collision name="openarm_right_left_finger_collision">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/ee/miniopenarm_hand/collision/finger.stl" scale="1.0 1.0 1.0" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="-0.0215728 -0.0103379 0.0029665" />
+      <mass value="0.052" />
+      <inertia ixx="1.44e-05" ixy="-2.1e-06" ixz="-1.17e-05" iyy="3.67e-05" iyz="-2.8e-06" izz="2.76e-05" />
+    </inertial>
+  </link>
+  <link name="openarm_right_right_finger">
+    <visual name="openarm_right_right_finger_visual">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/ee/miniopenarm_hand/visual/finger.dae" scale="1.0 -1.0 1.0" />
+      </geometry>
+    </visual>
+    <collision name="openarm_right_right_finger_collision">
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0" />
+      <geometry>
+        <mesh filename="package://openarm_description/meshes/ee/miniopenarm_hand/collision/finger.stl" scale="1.0 -1.0 1.0" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin rpy="0.0 0.0 0.0" xyz="-0.0180823 0.0104466 0.002858" />
+      <mass value="0.054" />
+      <inertia ixx="1.45e-05" ixy="1.8e-06" ixz="-1.11e-05" iyy="4.25e-05" iyz="2.8e-06" izz="3.34e-05" />
+    </inertial>
+  </link>
+  <joint name="openarm_right_finger_joint1" type="prismatic">
+    <parent link="openarm_right_hand" />
+    <child link="openarm_right_right_finger" />
+    <origin rpy="0 0 0" xyz="0 -0.006 0.015" />
+    <axis xyz="0 -1 0" />
+    <limit effort="333" lower="0.0" upper="0.044" velocity="10.0" />
+  </joint>
+  <joint name="openarm_right_finger_joint2" type="prismatic">
+    <parent link="openarm_right_hand" />
+    <child link="openarm_right_left_finger" />
+    <origin rpy="0 0 0" xyz="0 0.006 0.015" />
+    <axis xyz="0 1 0" />
+    <limit effort="333" lower="0.0" upper="0.044" velocity="10.0" />
+    <mimic joint="openarm_right_finger_joint1" />
+  </joint>
+</robot>

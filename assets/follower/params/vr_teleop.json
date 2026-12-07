@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "vr_rate_hz": 50.0,
+  "control_rate_hz": 100.0,
+  "feedback_timeout_s": 0.15,
+  "input_timeout_s": 0.5,
+  "max_cycle_s": 0.15,
+  "position_scale": 1.0,
+  "max_translation_from_clutch_m": 0.85,
+  "max_joint_speed_rad_s": 1.0,
+  "max_tracking_error_rad": 0.6,
+  "max_ik_position_error_m": 0.025,
+  "max_ik_rotation_error_rad": 0.2,
+  "joint_limit_tolerance_rad": 0.09,
+  "gripper_enabled": true,
+  "gripper_max_width_m": 0.088,
+  "gripper_speed_m_s": 0.3,
+  "controller_mode": "raw_mit",
+  "quest_package": "com.rail.oculus.teleop.passthrough",
+  "quest_log_tag": "wE9ryARX",
+  "quest_to_operator_rotation": [
+    [0, 0, -1],
+    [-1, 0, 0],
+    [0, 1, 0]
+  ],
+  "operator_to_platform_rpy": [0.0, 0.0, 0.0],
+  "tool_translation_xyz": [0.0, 0.0, 0.0],
+  "arms": {
+    "right": {
+      "hand": "r",
+      "start": "A",
+      "stop": "B",
+      "trigger": "rightTrig",
+      "mount_xyz": [0.0, -0.031, 0.698],
+      "mount_rpy": [1.5707963267948966, 0.0, 0.0],
+      "gripper": {
+        "full_open_deg": 60.0,
+        "kp": 4.0,
+        "kd": 0.2,
+        "feedforward_nm": 0.0
+      }
+    },
+    "left": {
+      "hand": "l",
+      "start": "X",
+      "stop": "Y",
+      "trigger": "leftTrig",
+      "mount_xyz": [0.0, 0.031, 0.698],
+      "mount_rpy": [-1.5707963267948966, 0.0, 0.0],
+      "gripper": {
+        "full_open_deg": 60.0,
+        "kp": 4.0,
+        "kd": 0.2,
+        "feedforward_nm": 0.0
+      }
+    }
+  },
+  "ik": {
+    "w_pos": 20.0,
+    "w_ori": 2.0,
+    "w_reg": 0.002,
+    "w_smooth": 0.12,
+    "max_iter": 40,
+    "tol": 0.0001,
+    "damping": 0.001,
+    "nominal_q": {
+      "left": [0.0, -0.35, 0.0, 1.0, 0.0, 0.0, 0.0],
+      "right": [0.0, 0.35, 0.0, 1.0, 0.0, 0.0, 0.0]
+    }
+  },
+  "collision": {
+    "capsule_radius_m": 0.028,
+    "clearance_m": 0.005
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "model": "OpenArm1 bimanual URDF (YZ-HM MIT CAN)",
+  "model_sha256": "3d37632f21bf1d9cfd275eecc4770d31200c8342d2b7707ea7780cef85d94a78",
+  "interface": "can0",
+  "bitrate": 1000000,
+  "mapping_semantics": "One sign is shared by angle mapping and torque mapping. Feedback frames are routed by master_id.",
+  "gravity_world_m_s2": [
+    0.0,
+    0.0,
+    -9.81
+  ],
+  "arms": {
+    "right": {
+      "interface": "can1",
+      "motor_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "motors": [
+        {
+          "id": 1,
+          "can_id": 1,
+          "master_id": 17,
+          "model": "HM9816G9",
+          "sign": 1,
+          "offset_deg": 0.0,
+          "t_limit": 40.0
+        },
+        {
+          "id": 2,
+          "can_id": 2,
+          "master_id": 18,
+          "model": "HM9816G9",
+          "sign": 1,
+          "offset_deg": 0.0,
+          "t_limit": 40.0
+        },
+        {
+          "id": 3,
+          "can_id": 3,
+          "master_id": 19,
+          "model": "HM5710G36",
+          "sign": 1,
+          "offset_deg": 0.0,
+          "t_limit": 27.0
+        },
+        {
+          "id": 4,
+          "can_id": 4,
+          "master_id": 20,
+          "model": "HM5710G36",
+          "sign": 1,
+          "offset_deg": 0.0,
+          "t_limit": 27.0
+        },
+        {
+          "id": 5,
+          "can_id": 5,
+          "master_id": 21,
+          "model": "HM5710G10",
+          "sign": 1,
+          "offset_deg": 0.0,
+          "t_limit": 7.0
+        },
+        {
+          "id": 6,
+          "can_id": 6,
+          "master_id": 22,
+          "model": "HM5710G10",
+          "sign": -1,
+          "offset_deg": 0.0,
+          "t_limit": 7.0
+        },
+        {
+          "id": 7,
+          "can_id": 7,
+          "master_id": 23,
+          "model": "HM5710G10",
+          "sign": -1,
+          "offset_deg": 0.0,
+          "t_limit": 7.0
+        }
+      ],
+      "validated": false,
+      "mapping_status": "candidate_unverified",
+      "position_and_torque_share_sign": true
+    },
+    "left": {
+      "interface": "can0",
+      "motor_ids": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "motors": [
+        {
+          "id": 9,
+          "can_id": 9,
+          "master_id": 25,
+          "model": "HM9816G9",
+          "sign": 1,
+          "offset_deg": 0.0,
+          "t_limit": 40.0
+        },
+        {
+          "id": 10,
+          "can_id": 10,
+          "master_id": 26,
+          "model": "HM9816G9",
+          "sign": 1,
+          "offset_deg": 0.0,
+          "t_limit": 40.0
+        },
+        {
+          "id": 11,
+          "can_id": 11,
+          "master_id": 27,
+          "model": "HM5710G36",
+          "sign": 1,
+          "offset_deg": 0.0,
+          "t_limit": 27.0
+        },
+        {
+          "id": 12,
+          "can_id": 12,
+          "master_id": 28,
+          "model": "HM5710G36",
+          "sign": 1,
+          "offset_deg": 0.0,
+          "t_limit": 27.0
+        },
+        {
+          "id": 13,
+          "can_id": 13,
+          "master_id": 29,
+          "model": "HM5710G10",
+          "sign": 1,
+          "offset_deg": 0.0,
+          "t_limit": 7.0
+        },
+        {
+          "id": 14,
+          "can_id": 14,
+          "master_id": 30,
+          "model": "HM5710G10",
+          "sign": -1,
+          "offset_deg": 0.0,
+          "t_limit": 7.0
+        },
+        {
+          "id": 15,
+          "can_id": 15,
+          "master_id": 31,
+          "model": "HM5710G10",
+          "sign": -1,
+          "offset_deg": 0.0,
+          "t_limit": 7.0
+        }
+      ],
+      "validated": false,
+      "mapping_status": "candidate_unverified",
+      "position_and_torque_share_sign": true
+    }
+  },
+  "grippers": {
+    "right": {
+      "interface": "can1",
+      "id": 8,
+      "can_id": 8,
+      "master_id": 24,
+      "model": "HM5710G10",
+      "sign": -1,
+      "offset_deg": 0.0,
+      "t_limit": 2.0
+    },
+    "left": {
+      "interface": "can0",
+      "id": 16,
+      "can_id": 16,
+      "master_id": 32,
+      "model": "HM5710G10",
+      "sign": -1,
+      "offset_deg": 0.0,
+      "t_limit": 2.0
+    }
+  }
+}
